@@ -7,3 +7,7 @@ Po wyborze ekosystemu dokumentuj wszystkie zależności bezpośrednie i przechod
 Przed wydaniem sprawdź prawdziwe wyniki skanu podatności i licencji, pochodzenie materiałów, integralność i hash artefaktu, uprawnienia registry i clean install. Sekrety publikacyjne nigdy nie mogą trafiać do niezaufanych PR.
 
 Powiązania: [zależności](../dependencies.md), [ADR](../adr/0003-supply-chain.md), [wydania](../releases.md).
+
+## Pakiet Python
+
+Kod wykonawczy wymaga wyłącznie biblioteki standardowej. Budowanie używa setuptools i wheel. Testy odbiorcy oraz wydanie pozostają odrębnymi bramkami.

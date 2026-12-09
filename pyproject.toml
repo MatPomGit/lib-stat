@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lib-stat"
+version = "1.0.0"
+description = "Podsumowanie replikacji symulacji"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Mateusz Pomianek" }]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -2,17 +2,17 @@
   "schema_version": 1,
   "template_version": "1.0.0",
   "type": "lib",
-  "component_id": "REPLACE_LIB_ID",
-  "display_name": "REPLACE_LIB_TITLE",
-  "version": "0.1.0",
-  "release_status": "scaffold",
-  "owner": "REPLACE_OWNER",
+  "component_id": "lib-stat",
+  "display_name": "Podsumowanie replikacji symulacji",
+  "version": "1.0.0",
+  "release_status": "development",
+  "owner": "MatPomGit",
   "license_spdx": "Apache-2.0",
-  "language": "REPLACE_LANGUAGE",
-  "distribution_kind": "unselected",
-  "package_identifier": "REPLACE_PACKAGE_ID",
+  "language": "Python",
+  "distribution_kind": "python",
+  "package_identifier": "lib_stat",
   "source_paths": [
-    "src"
+    "src/lib_stat"
   ],
   "api_contract": "config/api.json",
   "dependencies": [],
@@ -20,8 +20,8 @@
   "consumers": [],
   "supported_platforms": [],
   "compatibility": [],
-  "repository_url": "REPLACE_REPOSITORY_URL",
-  "documentation_url": "REPLACE_DOCS_URL",
+  "repository_url": "https://github.com/MatPomGit/lib-stat",
+  "documentation_url": "https://github.com/MatPomGit/lib-stat#readme",
   "published_package_url": null,
   "dependency_lockfiles": []
 }
