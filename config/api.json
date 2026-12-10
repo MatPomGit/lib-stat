@@ -1,11 +1,15 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
-  "api_version": "0.1.0",
+  "name": "lib_stat",
+  "api_version": "1.0.0",
   "stability": "experimental",
-  "public_entrypoints": [],
+  "public_entrypoints": [
+    "lib_stat.summarize_replicates"
+  ],
   "serialization_contracts": [],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Python >=3.11"
+  ]
 }

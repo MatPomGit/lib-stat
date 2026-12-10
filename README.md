@@ -1,34 +1,19 @@
-# REPLACE_LIB_TITLE
+# lib-stat
 
-**Rodzaj:** `lib-*` · **Etap:** scaffold · **API:** eksperymentalne, niewydane.  
-**Autor podstawowy:** Mateusz Pomianek; opcjonalni współautorzy po potwierdzeniu wkładu.
+**Wersja źródła:** 1.0.0 · **Stan:** MVP biblioteki w rozwoju, bez wydania.
 
-Repozytorium definiuje jeden komponent wielokrotnego użytku, z jawnie wersjonowanym kontraktem.
-Warto tworzyć osobną bibliotekę dopiero, gdy istnieje rzeczywiste współużycie albo niezależny cykl życia i wersjonowania.
+## Podsumowanie replikacji symulacji
 
-## Publiczny interfejs
+Opisowe podsumowanie wyników z jawnie przekazanym identyfikatorem eksperymentu, seedem i oczekiwaną liczbą replikacji. Raportuje niewykonane replikacje i błędy przekazane jako None. Średnia i odchylenie opisują wyłącznie poprawne wartości i nie zastępują inferencji ani analizy braków.
 
-[docs/contracts.md](docs/contracts.md), [config/api.json](config/api.json).
+Python 3.11 lub nowszy. Brak zależności wykonawczych. Z katalogu repozytorium wykonaj `python -m pip install .`.
 
-## Zależności i kompatybilność
+```python
+from lib_stat import summarize_replicates
 
-[docs/compatibility.md](docs/compatibility.md), [docs/consumers.md](docs/consumers.md).
-
-## Walidacja szkieletu
-
-```bash
-python scripts/validate_repository.py --phase scaffold
-python scripts/validate_documentation.py
-python scripts/validate_pages.py
-python -m unittest discover -s tests -v
+print(summarize_replicates([1, None, 3], experiment="trial", seed=7, expected=4))
 ```
 
-Zacznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). GitHub Packages jest opcjonalnym kanałem zależnym od ekosystemu.
+Test: `python -m unittest discover -s tests -v`. Kontrakt: [config/api.json](config/api.json). Odbiorcy i dalsze kroki: [ROADMAP.md](ROADMAP.md). Przykład jest syntetyczny; integracja z rzeczywistym odbiorcą pozostaje odrębnym etapem.
 
-## Audyt i kontrole jakości
-
-Zobacz [audyt szablonu z 2026-11-19](reviews/2026-11-19-template-audit.md) i plan działań P0–P2. Publiczne repozytoria mogą korzystać z GitHub-hosted runners. Szablon zawiera minimalny [workflow Scaffold CI](.github/workflows/ci.yml) z walidacją metadanych i testami regresyjnymi; nie buduje ani nie publikuje pakietów.
-
-## Architektura i bezpieczeństwo
-
-[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `site/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
+Autor: Mateusz Pomianek. Licencja: [Apache-2.0](LICENSE).

@@ -13,3 +13,7 @@ Wyodrębnić jawne metadane seed, replikacje, błędy lub wspólny format tylko 
 ## Kryterium odbioru
 
 Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
+
+## Pierwszy przepływ w kodzie
+
+Opisowe podsumowanie wyników z jawnie przekazanym identyfikatorem eksperymentu, seedem i oczekiwaną liczbą replikacji. Raportuje niewykonane replikacje i błędy przekazane jako None. Średnia i odchylenie opisują wyłącznie poprawne wartości i nie zastępują inferencji ani analizy braków. Szczegóły uruchomienia: [README.md](README.md). Wpięcie do odbiorcy pozostaje oddzielnym krokiem.

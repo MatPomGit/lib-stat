@@ -9,3 +9,7 @@
 - [Model zagrożeń](../security/threat-model.md): ryzyka i dowody kontroli.
 
 **Stan: NOT_IMPLEMENTED.** Wraz z pierwszym działającym modułem podaj rzeczywistą ścieżkę kodu, kontrakt, test i wspierane środowisko. Nie opisuj planu jako zweryfikowanej implementacji.
+
+## MVP
+
+Kod wykonawczy: [src/lib_stat](../../src/lib_stat). Opisowe podsumowanie wyników z jawnie przekazanym identyfikatorem eksperymentu, seedem i oczekiwaną liczbą replikacji. Raportuje niewykonane replikacje i błędy przekazane jako None. Średnia i odchylenie opisują wyłącznie poprawne wartości i nie zastępują inferencji ani analizy braków.

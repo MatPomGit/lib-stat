@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.0.0 (źródła, bez wydania)
+
+- Podsumowanie replikacji symulacji: publiczne API, instalowalny pakiet i test pierwszego przepływu.
+
 ## [Unreleased]
 
 - 2026-11-20: wdrożono politykę agentów R0–R3 i DoR/DoD, architekturę, bezpieczeństwo, ADR, Code of Conduct, governance i support, limity znaków oraz odizolowane źródła GitHub Pages. Usunięto CONTRIBUTING.md; brak publikacji automatycznej.
