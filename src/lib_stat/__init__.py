@@ -21,13 +21,14 @@ def summarize_replicates(values, *, experiment: str, seed: int, expected: int) -
             raise ValueError("use a finite number or None for a reported failure")
         try:
             if isfinite(value):
-                valid.append(float(value))
+                # Preserve integer precision until after the statistics are computed.
+                valid.append(value)
                 continue
         except OverflowError:
             pass
         raise ValueError("use a finite number or None for a reported failure")
     try:
-        average = mean(valid) if valid else None
+        average = float(mean(valid)) if valid else None
         deviation = stdev(valid) if len(valid) > 1 else None
     except OverflowError as exc:
         raise ValueError("summary exceeds numeric range") from exc

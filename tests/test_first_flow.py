@@ -18,6 +18,17 @@ class FirstFlowTests(unittest.TestCase):
         result = summarize_replicates([], experiment="trial", seed=0, expected=1)
         self.assertIsNone(result["mean"])
 
+    def test_adjacent_large_integers_keep_nonzero_sample_sd(self):
+        low = 2 ** 53
+        result = summarize_replicates([low, low + 1], experiment="trial", seed=0, expected=2)
+        self.assertAlmostEqual(result["sample_sd"], 0.7071067811865476)
+        self.assertIsInstance(result["mean"], float)
+
+    def test_numeric_range_remains_bounded(self):
+        for values in ([10 ** 400], [-1.7e308, 1.7e308]):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                summarize_replicates(values, experiment="trial", seed=0, expected=2)
+
     def test_nonfinite_and_overfull(self):
         for values in ([1, 2], [float("inf")], [True]):
             with self.subTest(values=values), self.assertRaises(ValueError):
